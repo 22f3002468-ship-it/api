@@ -7,11 +7,12 @@ import uvicorn
 
 app = FastAPI()
 
-# Enable CORS
+# Enable CORS (fixed)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_methods=["POST"],
+    allow_credentials=True,
+    allow_methods=["*"],  # must allow OPTIONS too
     allow_headers=["*"],
 )
 
@@ -48,7 +49,6 @@ async def get_metrics(request: Request):
         }
 
     return response
-
 
 if __name__ == "__main__":
     uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=True)
